@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { log } from "./index";
 
 const ELEVENLABS_API_URL = "https://api.elevenlabs.io/v1";
-const DEFAULT_VOICE_ID = "JMbCR4ujfEfGaawA1YtC"; // Toluwalope
+const DEFAULT_VOICE_ID = "9BWtsMINqrJLrRacOk9x"; // Aria — young, neutral, confident female
 
 export async function registerRoutes(
   httpServer: Server,
