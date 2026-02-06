@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { usePhonicsAudio } from "@/hooks/use-phonics-audio";
 
 interface SonicCardProps {
+  id?: string;
   letter: string;
   sound: string;
   color: string;
@@ -15,6 +16,7 @@ interface SonicCardProps {
 }
 
 export function SonicCard({ 
+  id,
   letter, 
   sound, 
   color, 
@@ -32,7 +34,7 @@ export function SonicCard({
     setIsPlaying(true);
     
     // Use our new synthesis hook
-    playSound(sound, letter);
+    playSound(sound, id || letter.toLowerCase());
     
     onPlay?.();
 
