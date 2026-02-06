@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { Home, GraduationCap, Settings, User, Languages } from "lucide-react";
+import { Home, GraduationCap, Settings, User } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 
@@ -41,15 +41,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             SonicPhonics 🚀
           </Button>
 
-          <Button 
-            variant="ghost" 
-            size="sm" 
-            onClick={toggleLanguage}
-            className="rounded-full bg-secondary/20 hover:bg-secondary/40 text-secondary-foreground font-bold px-3 py-1 flex gap-2"
-          >
-            <Languages className="w-4 h-4" />
-            {language === "en" ? "EN" : "FR"}
-          </Button>
+          {/* Language toggle disabled for now */}
         </div>
       </header>
 
