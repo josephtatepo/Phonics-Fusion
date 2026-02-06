@@ -55,7 +55,7 @@ export function usePhonicsAudio() {
     // Tuning for "Soft" and "Phonics"
     utterance.rate = 0.8; // Slower for teaching
     utterance.pitch = 1.1; // Slightly higher often sounds clearer/softer for kids apps
-    utterance.volume = 1.0;
+    utterance.volume = 0.6; // Reduced volume for a softer experience
 
     window.speechSynthesis.speak(utterance);
     
