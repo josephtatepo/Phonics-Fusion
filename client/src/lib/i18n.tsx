@@ -22,7 +22,10 @@ export const translations: Translations = {
   "category.all": { en: "All Sounds", fr: "Tous les sons" },
   "category.vowel": { en: "Vowels", fr: "Voyelles" },
   "category.consonant": { en: "Consonants", fr: "Consonnes" },
-  "category.blend": { en: "Tricky Bits", fr: "Sons complexes" },
+  "category.blend": { en: "Blends", fr: "Sons complexes" },
+  "category.digraph": { en: "Digraphs", fr: "Digraphes" },
+  "category.vowel_team": { en: "Vowel Teams", fr: "Équipes de voyelles" },
+  "category.r_controlled": { en: "R-Controlled", fr: "R-contrôlé" },
 
   // Evaluation
   "quiz.title": { en: "Quiz Time!", fr: "C'est l'heure du Quiz !" },

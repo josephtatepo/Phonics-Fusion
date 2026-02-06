@@ -2,44 +2,66 @@
 
 ## Vowels
 
-| Letter | Sound | Example |
-|--------|-------|---------|
-| A | ah | as in "apple" |
-| E | eh | as in "egg" |
-| I | ih | as in "igloo" |
-| O | oh | as in "octopus" |
-| U | uh | as in "umbrella" |
+| ID | Letter | Sound |
+|----|--------|-------|
+| v_a | A | ah |
+| v_e | E | eh |
+| v_i | I | ih |
+| v_o | O | oh |
+| v_u | U | uh |
 
 ## Consonants
 
-| Letter | Sound | Example |
-|--------|-------|---------|
-| B | b | as in "ball" |
-| C | k | as in "cat" |
-| D | d | as in "dog" |
-| F | fff | as in "fish" |
-| G | g | as in "go" |
-| H | h | as in "hat" |
-| J | j | as in "jump" |
-| K | k | as in "kite" |
-| L | lll | as in "lamp" |
-| M | mmm | as in "moon" |
-| N | nnn | as in "nest" |
-| P | p | as in "pen" |
-| Q | kw | as in "queen" |
-| R | rrr | as in "run" |
-| S | sss | as in "sun" |
-| T | t | as in "top" |
-| V | vvv | as in "van" |
-| W | wuh | as in "wet" |
-| X | ks | as in "fox" |
-| Y | yuh | as in "yes" |
-| Z | zzz | as in "zoo" |
+| ID | Letter | Sound |
+|----|--------|-------|
+| c_b | B | b |
+| c_c | C | k |
+| c_d | D | d |
+| c_f | F | fff |
+| c_g | G | g |
+| c_h | H | h |
+| c_j | J | j |
+| c_k | K | k |
+| c_l | L | lll |
+| c_m | M | mmm |
+| c_n | N | nnn |
+| c_p | P | p |
+| c_q | Q | kw |
+| c_r | R | rrr |
+| c_s | S | sss |
+| c_t | T | t |
+| c_v | V | vvv |
+| c_w | W | wuh |
+| c_x | X | ks |
+| c_y | Y | yuh |
+| c_z | Z | zzz |
 
 ## Blends
 
-| Letter | Sound | Example |
-|--------|-------|---------|
-| Th | th | as in "think" |
-| Sh | sh | as in "ship" |
-| Ch | ch | as in "chip" |
+| ID | Letter | Sound |
+|----|--------|-------|
+| b_th | Th | th |
+| b_sh | Sh | sh |
+| b_ch | Ch | ch |
+
+## Digraphs
+
+| ID | Letter | Sound |
+|----|--------|-------|
+| eval_qu | qu | kwuh |
+
+## Vowel Teams
+
+| ID | Letter | Sound |
+|----|--------|-------|
+| eval_oo | oo | ooo |
+| eval_ee | ee | eee |
+| eval_ai | ai | ayyy |
+| eval_oa | oa | ohhh |
+
+## R-Controlled
+
+| ID | Letter | Sound |
+|----|--------|-------|
+| eval_ar | ar | rrr |
+| eval_or | or | orr |

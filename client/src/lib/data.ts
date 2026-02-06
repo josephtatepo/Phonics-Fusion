@@ -1,48 +1,57 @@
+export type CardCategory = "vowel" | "consonant" | "blend" | "digraph" | "vowel_team" | "r_controlled";
+
 export interface SonicCardData {
   id: string;
   letter: string;
   sound: string;
   soundFr: string;
-  category: "vowel" | "consonant" | "blend";
+  category: CardCategory;
   difficulty: 1 | 2 | 3;
   color: string;
 }
 
 export const SONIC_CARDS: SonicCardData[] = [
-  // Vowels — short vowel sounds used in phonics
-  { id: "a", letter: "A", sound: "ah", soundFr: "ah", category: "vowel", difficulty: 1, color: "bg-orange-100 text-orange-600" },       // /æ/ as in "apple"
-  { id: "e", letter: "E", sound: "eh", soundFr: "euh", category: "vowel", difficulty: 1, color: "bg-yellow-100 text-yellow-600" },      // /ɛ/ as in "egg"
-  { id: "i", letter: "I", sound: "ih", soundFr: "ee", category: "vowel", difficulty: 1, color: "bg-green-100 text-green-600" },         // /ɪ/ as in "igloo"
-  { id: "o", letter: "O", sound: "oh", soundFr: "oh", category: "vowel", difficulty: 1, color: "bg-blue-100 text-blue-600" },           // /ɒ/ as in "octopus"
-  { id: "u", letter: "U", sound: "uh", soundFr: "oo", category: "vowel", difficulty: 1, color: "bg-purple-100 text-purple-600" },       // /ʌ/ as in "umbrella"
+  { id: "v_a", letter: "A", sound: "ah", soundFr: "ah", category: "vowel", difficulty: 1, color: "bg-orange-100 text-orange-600" },
+  { id: "v_e", letter: "E", sound: "eh", soundFr: "euh", category: "vowel", difficulty: 1, color: "bg-yellow-100 text-yellow-600" },
+  { id: "v_i", letter: "I", sound: "ih", soundFr: "ee", category: "vowel", difficulty: 1, color: "bg-green-100 text-green-600" },
+  { id: "v_o", letter: "O", sound: "oh", soundFr: "oh", category: "vowel", difficulty: 1, color: "bg-blue-100 text-blue-600" },
+  { id: "v_u", letter: "U", sound: "uh", soundFr: "oo", category: "vowel", difficulty: 1, color: "bg-purple-100 text-purple-600" },
 
-  // Consonants — the letter's phonetic sound, not its name
-  { id: "b", letter: "B", sound: "b", soundFr: "beh", category: "consonant", difficulty: 1, color: "bg-red-100 text-red-600" },         // /b/ as in "ball"
-  { id: "c", letter: "C", sound: "k", soundFr: "seh", category: "consonant", difficulty: 2, color: "bg-teal-100 text-teal-600" },       // /k/ as in "cat"
-  { id: "d", letter: "D", sound: "d", soundFr: "deh", category: "consonant", difficulty: 1, color: "bg-indigo-100 text-indigo-600" },   // /d/ as in "dog"
-  { id: "f", letter: "F", sound: "fff", soundFr: "eff", category: "consonant", difficulty: 1, color: "bg-pink-100 text-pink-600" },     // /f/ as in "fish"
-  { id: "g", letter: "G", sound: "g", soundFr: "jeh", category: "consonant", difficulty: 2, color: "bg-lime-100 text-lime-600" },       // /g/ as in "go"
-  { id: "h", letter: "H", sound: "h", soundFr: "ahsh", category: "consonant", difficulty: 1, color: "bg-amber-100 text-amber-600" },   // /h/ as in "hat"
-  { id: "j", letter: "J", sound: "j", soundFr: "zhee", category: "consonant", difficulty: 2, color: "bg-cyan-100 text-cyan-600" },     // /dʒ/ as in "jump"
-  { id: "k", letter: "K", sound: "k", soundFr: "kah", category: "consonant", difficulty: 2, color: "bg-emerald-100 text-emerald-600" }, // /k/ as in "kite"
-  { id: "l", letter: "L", sound: "lll", soundFr: "ell", category: "consonant", difficulty: 1, color: "bg-violet-100 text-violet-600" }, // /l/ as in "lamp"
-  { id: "m", letter: "M", sound: "mmm", soundFr: "emm", category: "consonant", difficulty: 1, color: "bg-rose-100 text-rose-600" },    // /m/ as in "moon"
-  { id: "n", letter: "N", sound: "nnn", soundFr: "enn", category: "consonant", difficulty: 1, color: "bg-sky-100 text-sky-600" },       // /n/ as in "nest"
-  { id: "p", letter: "P", sound: "p", soundFr: "peh", category: "consonant", difficulty: 1, color: "bg-fuchsia-100 text-fuchsia-600" }, // /p/ as in "pen"
-  { id: "r", letter: "R", sound: "rrr", soundFr: "air", category: "consonant", difficulty: 1, color: "bg-orange-100 text-orange-600" }, // /r/ as in "run"
-  { id: "s", letter: "S", sound: "sss", soundFr: "ess", category: "consonant", difficulty: 1, color: "bg-yellow-100 text-yellow-600" }, // /s/ as in "sun"
-  { id: "t", letter: "T", sound: "t", soundFr: "teh", category: "consonant", difficulty: 1, color: "bg-green-100 text-green-600" },     // /t/ as in "top"
-  { id: "q", letter: "Q", sound: "kw", soundFr: "koo", category: "consonant", difficulty: 2, color: "bg-teal-100 text-teal-600" },      // /kw/ as in "queen"
-  { id: "v", letter: "V", sound: "vvv", soundFr: "veh", category: "consonant", difficulty: 1, color: "bg-indigo-100 text-indigo-600" }, // /v/ as in "van"
-  { id: "w", letter: "W", sound: "wuh", soundFr: "doo-bluh-veh", category: "consonant", difficulty: 1, color: "bg-pink-100 text-pink-600" }, // /w/ as in "wet"
-  { id: "x", letter: "X", sound: "ks", soundFr: "eeks", category: "consonant", difficulty: 3, color: "bg-lime-100 text-lime-600" },    // /ks/ as in "fox"
-  { id: "y", letter: "Y", sound: "yuh", soundFr: "ee-grek", category: "consonant", difficulty: 1, color: "bg-amber-100 text-amber-600" }, // /j/ as in "yes"
-  { id: "z", letter: "Z", sound: "zzz", soundFr: "zed", category: "consonant", difficulty: 1, color: "bg-cyan-100 text-cyan-600" },    // /z/ as in "zoo"
+  { id: "c_b", letter: "B", sound: "b", soundFr: "beh", category: "consonant", difficulty: 1, color: "bg-red-100 text-red-600" },
+  { id: "c_c", letter: "C", sound: "k", soundFr: "seh", category: "consonant", difficulty: 2, color: "bg-teal-100 text-teal-600" },
+  { id: "c_d", letter: "D", sound: "d", soundFr: "deh", category: "consonant", difficulty: 1, color: "bg-indigo-100 text-indigo-600" },
+  { id: "c_f", letter: "F", sound: "fff", soundFr: "eff", category: "consonant", difficulty: 1, color: "bg-pink-100 text-pink-600" },
+  { id: "c_g", letter: "G", sound: "g", soundFr: "jeh", category: "consonant", difficulty: 2, color: "bg-lime-100 text-lime-600" },
+  { id: "c_h", letter: "H", sound: "h", soundFr: "ahsh", category: "consonant", difficulty: 1, color: "bg-amber-100 text-amber-600" },
+  { id: "c_j", letter: "J", sound: "j", soundFr: "zhee", category: "consonant", difficulty: 2, color: "bg-cyan-100 text-cyan-600" },
+  { id: "c_k", letter: "K", sound: "k", soundFr: "kah", category: "consonant", difficulty: 2, color: "bg-emerald-100 text-emerald-600" },
+  { id: "c_l", letter: "L", sound: "lll", soundFr: "ell", category: "consonant", difficulty: 1, color: "bg-violet-100 text-violet-600" },
+  { id: "c_m", letter: "M", sound: "mmm", soundFr: "emm", category: "consonant", difficulty: 1, color: "bg-rose-100 text-rose-600" },
+  { id: "c_n", letter: "N", sound: "nnn", soundFr: "enn", category: "consonant", difficulty: 1, color: "bg-sky-100 text-sky-600" },
+  { id: "c_p", letter: "P", sound: "p", soundFr: "peh", category: "consonant", difficulty: 1, color: "bg-fuchsia-100 text-fuchsia-600" },
+  { id: "c_q", letter: "Q", sound: "kw", soundFr: "koo", category: "consonant", difficulty: 2, color: "bg-teal-100 text-teal-600" },
+  { id: "c_r", letter: "R", sound: "rrr", soundFr: "air", category: "consonant", difficulty: 1, color: "bg-orange-100 text-orange-600" },
+  { id: "c_s", letter: "S", sound: "sss", soundFr: "ess", category: "consonant", difficulty: 1, color: "bg-yellow-100 text-yellow-600" },
+  { id: "c_t", letter: "T", sound: "t", soundFr: "teh", category: "consonant", difficulty: 1, color: "bg-green-100 text-green-600" },
+  { id: "c_v", letter: "V", sound: "vvv", soundFr: "veh", category: "consonant", difficulty: 1, color: "bg-indigo-100 text-indigo-600" },
+  { id: "c_w", letter: "W", sound: "wuh", soundFr: "doo-bluh-veh", category: "consonant", difficulty: 1, color: "bg-pink-100 text-pink-600" },
+  { id: "c_x", letter: "X", sound: "ks", soundFr: "eeks", category: "consonant", difficulty: 3, color: "bg-lime-100 text-lime-600" },
+  { id: "c_y", letter: "Y", sound: "yuh", soundFr: "ee-grek", category: "consonant", difficulty: 1, color: "bg-amber-100 text-amber-600" },
+  { id: "c_z", letter: "Z", sound: "zzz", soundFr: "zed", category: "consonant", difficulty: 1, color: "bg-cyan-100 text-cyan-600" },
 
-  // Blends — the combined phonetic sound
-  { id: "th", letter: "Th", sound: "th", soundFr: "teh-ahsh", category: "blend", difficulty: 3, color: "bg-blue-100 text-blue-600" },   // /θ/ as in "think"
-  { id: "sh", letter: "Sh", sound: "sh", soundFr: "shh", category: "blend", difficulty: 3, color: "bg-purple-100 text-purple-600" },    // /ʃ/ as in "ship"
-  { id: "ch", letter: "Ch", sound: "ch", soundFr: "shh", category: "blend", difficulty: 3, color: "bg-red-100 text-red-600" },          // /tʃ/ as in "chip"
+  { id: "b_th", letter: "Th", sound: "th", soundFr: "teh-ahsh", category: "blend", difficulty: 3, color: "bg-blue-100 text-blue-600" },
+  { id: "b_sh", letter: "Sh", sound: "sh", soundFr: "shh", category: "blend", difficulty: 3, color: "bg-purple-100 text-purple-600" },
+  { id: "b_ch", letter: "Ch", sound: "ch", soundFr: "shh", category: "blend", difficulty: 3, color: "bg-red-100 text-red-600" },
+
+  { id: "eval_qu", letter: "qu", sound: "kwuh", soundFr: "koo", category: "digraph", difficulty: 2, color: "bg-slate-100 text-slate-600" },
+
+  { id: "eval_oo", letter: "oo", sound: "ooo", soundFr: "oo", category: "vowel_team", difficulty: 2, color: "bg-orange-100 text-orange-700" },
+  { id: "eval_ee", letter: "ee", sound: "eee", soundFr: "ee", category: "vowel_team", difficulty: 2, color: "bg-yellow-100 text-yellow-700" },
+  { id: "eval_ai", letter: "ai", sound: "ayyy", soundFr: "eh", category: "vowel_team", difficulty: 2, color: "bg-green-100 text-green-700" },
+  { id: "eval_oa", letter: "oa", sound: "ohhh", soundFr: "oh", category: "vowel_team", difficulty: 2, color: "bg-blue-100 text-blue-700" },
+
+  { id: "eval_ar", letter: "ar", sound: "rrr", soundFr: "air", category: "r_controlled", difficulty: 3, color: "bg-rose-100 text-rose-700" },
+  { id: "eval_or", letter: "or", sound: "orr", soundFr: "orr", category: "r_controlled", difficulty: 3, color: "bg-amber-100 text-amber-700" },
 ];
 
 export const MOCK_USER_STATS = {
@@ -55,6 +64,6 @@ export const MOCK_USER_STATS = {
     { day: "Sat", count: 10 },
     { day: "Sun", count: 20 },
   ],
-  masteredCards: ["a", "m", "s", "t", "b"],
-  needsPractice: ["c", "k", "q"],
+  masteredCards: ["v_a", "c_m", "c_s", "c_t", "c_b"],
+  needsPractice: ["c_c", "c_k", "c_q"],
 };

@@ -9,7 +9,7 @@ import { useLanguage } from "@/lib/i18n";
 
 export default function Dashboard() {
   const { t } = useLanguage();
-  const [filter, setFilter] = useState<"all" | "vowel" | "consonant" | "blend">("all");
+  const [filter, setFilter] = useState<"all" | "vowel" | "consonant" | "blend" | "digraph" | "vowel_team" | "r_controlled">("all");
   const [search, setSearch] = useState("");
 
   const filteredCards = SONIC_CARDS.filter(card => {
@@ -23,6 +23,9 @@ export default function Dashboard() {
     { id: "vowel", label: t("category.vowel") },
     { id: "consonant", label: t("category.consonant") },
     { id: "blend", label: t("category.blend") },
+    { id: "digraph", label: t("category.digraph") },
+    { id: "vowel_team", label: t("category.vowel_team") },
+    { id: "r_controlled", label: t("category.r_controlled") },
   ];
 
   const handlePlaySound = (sound: string) => {
