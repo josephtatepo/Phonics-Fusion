@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Volume2, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
-import confetti from "canvas-confetti";
+import { usePhonicsAudio } from "@/hooks/use-phonics-audio";
 
 interface SonicCardProps {
   letter: string;
@@ -24,14 +24,19 @@ export function SonicCard({
   size = "md" 
 }: SonicCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const { playSound } = usePhonicsAudio();
 
   const handlePlay = () => {
     if (isPlaying) return;
     
     setIsPlaying(true);
+    
+    // Use our new synthesis hook
+    playSound(sound, letter);
+    
     onPlay?.();
 
-    // Simulate audio duration
+    // Visual duration (sync roughly with speech)
     setTimeout(() => {
       setIsPlaying(false);
     }, 1500);

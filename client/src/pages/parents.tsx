@@ -2,7 +2,7 @@ import { Layout } from "@/components/layout";
 import { MOCK_USER_STATS } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, CartesianGrid } from "recharts";
-import { ArrowUpRight, Brain, Sparkles, Target } from "lucide-react";
+import { ArrowUpRight, Brain, Sparkles, Target, Volume2 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 
 export default function Parents() {
@@ -15,6 +15,17 @@ export default function Parents() {
           <h2 className="text-3xl font-fredoka font-bold">{t("parents.title")}</h2>
           <p className="text-muted-foreground">{t("parents.subtitle")}</p>
         </header>
+
+        {/* Audio Engine Status */}
+        <div className="bg-white/50 border border-border/50 rounded-xl p-4 flex items-center gap-3 text-sm text-muted-foreground">
+          <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+            <Volume2 className="w-4 h-4" />
+          </div>
+          <div>
+            <span className="font-bold text-foreground">Voice Synthesis Active: </span>
+            Using browser's native Text-to-Speech engine (targeting South African English & French).
+          </div>
+        </div>
 
         {/* Quick Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
