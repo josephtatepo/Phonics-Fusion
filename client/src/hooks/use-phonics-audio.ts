@@ -18,7 +18,7 @@ export function usePhonicsAudio() {
     if (cacheRef.current.has(cacheKey)) {
       const cached = cacheRef.current.get(cacheKey)!;
       const audio = new Audio(`data:audio/mpeg;base64,${cached}`);
-      audio.volume = 0.6;
+      audio.volume = 1.0;
       audioRef.current = audio;
       audio.play().catch(console.error);
       return;
@@ -45,7 +45,7 @@ export function usePhonicsAudio() {
       cacheRef.current.set(cacheKey, base64);
 
       const audio = new Audio(`data:audio/mpeg;base64,${base64}`);
-      audio.volume = 0.6;
+      audio.volume = 1.0;
       audioRef.current = audio;
       audio.play().catch(console.error);
     } catch (err) {
@@ -75,6 +75,6 @@ function fallbackBrowserTTS(sound: string, language: string) {
   if (voice) utterance.voice = voice;
   utterance.rate = 0.8;
   utterance.pitch = 1.1;
-  utterance.volume = 0.6;
+  utterance.volume = 1.0;
   window.speechSynthesis.speak(utterance);
 }

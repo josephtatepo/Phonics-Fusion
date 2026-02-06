@@ -15,6 +15,7 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   getCachedAudio(cardId: string, language: string, voiceId: string): Promise<AudioCacheEntry | undefined>;
   cacheAudio(entry: InsertAudioCache): Promise<AudioCacheEntry>;
+  clearAudioCache(): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -50,6 +51,10 @@ export class DatabaseStorage implements IStorage {
   async cacheAudio(entry: InsertAudioCache): Promise<AudioCacheEntry> {
     const [cached] = await db.insert(audioCache).values(entry).returning();
     return cached;
+  }
+
+  async clearAudioCache(): Promise<void> {
+    await db.delete(audioCache);
   }
 }
 

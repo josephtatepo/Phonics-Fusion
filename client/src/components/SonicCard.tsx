@@ -3,11 +3,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Volume2, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePhonicsAudio } from "@/hooks/use-phonics-audio";
+import { useLanguage } from "@/lib/i18n";
 
 interface SonicCardProps {
   id?: string;
   letter: string;
   sound: string;
+  soundFr?: string;
   color: string;
   difficulty: number;
   onPlay?: () => void;
@@ -19,6 +21,7 @@ export function SonicCard({
   id,
   letter, 
   sound, 
+  soundFr,
   color, 
   difficulty, 
   onPlay, 
@@ -27,14 +30,15 @@ export function SonicCard({
 }: SonicCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const { playSound } = usePhonicsAudio();
+  const { language } = useLanguage();
 
   const handlePlay = () => {
     if (isPlaying) return;
     
     setIsPlaying(true);
     
-    // Use our new synthesis hook
-    playSound(sound, id || letter.toLowerCase());
+    const activeSound = language === "fr" && soundFr ? soundFr : sound;
+    playSound(activeSound, id || letter.toLowerCase());
     
     onPlay?.();
 
