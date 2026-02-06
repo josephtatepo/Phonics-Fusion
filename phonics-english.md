@@ -14,27 +14,27 @@
 
 | ID | Letter | Sound |
 |----|--------|-------|
-| c_b | B | b |
-| c_c | C | k |
-| c_d | D | d |
-| c_f | F | fff |
-| c_g | G | g |
-| c_h | H | h |
-| c_j | J | j |
-| c_k | K | k |
-| c_l | L | lll |
-| c_m | M | mmm |
-| c_n | N | nnn |
-| c_p | P | p |
-| c_q | Q | kw |
-| c_r | R | rrr |
-| c_s | S | sss |
-| c_t | T | t |
-| c_v | V | vvv |
+| c_b | B | beh |
+| c_c | C | keu |
+| c_d | D | deu |
+| c_f | F | fuh |
+| c_g | G | guh |
+| c_h | H | huh |
+| c_j | J | juh |
+| c_k | K | kuh |
+| c_l | L | luh |
+| c_m | M | muh |
+| c_n | N | nuh |
+| c_p | P | puh |
+| c_q | Q | quh |
+| c_r | R | ruh |
+| c_s | S | suh |
+| c_t | T | tuh |
+| c_v | V | vuh |
 | c_w | W | wuh |
 | c_x | X | ks |
 | c_y | Y | yuh |
-| c_z | Z | zzz |
+| c_z | Z | zuh |
 
 ## Blends
 
