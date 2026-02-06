@@ -4,7 +4,12 @@ import { storage } from "./storage";
 import { log } from "./index";
 
 const ELEVENLABS_API_URL = "https://api.elevenlabs.io/v1";
-const DEFAULT_VOICE_ID = "9BWtsMINqrJLrRacOk9x"; // Aria — young, neutral, confident female
+const VOICE_EN = "21m00Tcm4TlvDq8ikWAM"; // Rachel — young American female, calm
+const VOICE_FR = "dYjOkSQBPiH2igolJfeH"; // Mademoiselle French — native French female
+
+function getVoiceId(language: string): string {
+  return language === "fr" ? VOICE_FR : VOICE_EN;
+}
 
 export async function registerRoutes(
   httpServer: Server,
@@ -19,8 +24,8 @@ export async function registerRoutes(
         return res.status(400).json({ message: "cardId and sound are required" });
       }
 
-      const voiceId = DEFAULT_VOICE_ID;
       const lang = language || "en";
+      const voiceId = getVoiceId(lang);
 
       const cached = await storage.getCachedAudio(cardId, lang, voiceId);
       if (cached) {
@@ -97,7 +102,6 @@ export async function registerRoutes(
         log("Cleared audio cache for regeneration");
       }
 
-      const voiceId = DEFAULT_VOICE_ID;
       const results: { cardId: string; language: string; status: string }[] = [];
       let generated = 0;
       let cached = 0;
@@ -105,6 +109,7 @@ export async function registerRoutes(
 
       for (const card of cards) {
         const { cardId, sound, language } = card;
+        const voiceId = getVoiceId(language || "en");
 
         const existing = await storage.getCachedAudio(cardId, language, voiceId);
         if (existing) {
