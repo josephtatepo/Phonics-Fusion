@@ -5,8 +5,10 @@ import { SONIC_CARDS } from "@/lib/data";
 import { motion } from "framer-motion";
 import { Search, Filter } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { useLanguage } from "@/lib/i18n";
 
 export default function Dashboard() {
+  const { t } = useLanguage();
   const [filter, setFilter] = useState<"all" | "vowel" | "consonant" | "blend">("all");
   const [search, setSearch] = useState("");
 
@@ -17,10 +19,10 @@ export default function Dashboard() {
   });
 
   const categories = [
-    { id: "all", label: "All Sounds" },
-    { id: "vowel", label: "Vowels" },
-    { id: "consonant", label: "Consonants" },
-    { id: "blend", label: "Tricky Bits" },
+    { id: "all", label: t("category.all") },
+    { id: "vowel", label: t("category.vowel") },
+    { id: "consonant", label: t("category.consonant") },
+    { id: "blend", label: t("category.blend") },
   ];
 
   const handlePlaySound = (sound: string) => {
@@ -33,10 +35,10 @@ export default function Dashboard() {
       {/* Welcome Section */}
       <section className="mb-8 text-center space-y-2">
         <h2 className="text-3xl font-fredoka font-bold text-foreground">
-          Hi, <span className="text-primary">Superstar!</span> 👋
+          {t("dashboard.welcome")}
         </h2>
         <p className="text-muted-foreground font-medium text-lg">
-          Let's make some noise today!
+          {t("dashboard.subtitle")}
         </p>
       </section>
 
@@ -86,7 +88,7 @@ export default function Dashboard() {
         {filteredCards.length === 0 && (
           <div className="text-center py-20 opacity-50">
             <Filter className="w-12 h-12 mx-auto mb-3" />
-            <p className="text-xl font-fredoka">No sounds found!</p>
+            <p className="text-xl font-fredoka">{t("dashboard.no_sounds")}</p>
           </div>
         )}
       </section>

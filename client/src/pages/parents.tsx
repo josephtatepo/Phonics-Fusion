@@ -3,14 +3,17 @@ import { MOCK_USER_STATS } from "@/lib/data";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, CartesianGrid } from "recharts";
 import { ArrowUpRight, Brain, Sparkles, Target } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 export default function Parents() {
+  const { t } = useLanguage();
+
   return (
     <Layout>
       <div className="space-y-8">
         <header className="space-y-2">
-          <h2 className="text-3xl font-fredoka font-bold">Parent Dashboard</h2>
-          <p className="text-muted-foreground">Track your child's phonics journey.</p>
+          <h2 className="text-3xl font-fredoka font-bold">{t("parents.title")}</h2>
+          <p className="text-muted-foreground">{t("parents.subtitle")}</p>
         </header>
 
         {/* Quick Stats Grid */}
@@ -19,14 +22,14 @@ export default function Parents() {
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-lg text-orange-700">
                 <Sparkles className="w-5 h-5" />
-                Total Mastered
+                {t("parents.total_mastered")}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-4xl font-fredoka font-bold text-orange-900">
                 {MOCK_USER_STATS.masteredCards.length}
               </div>
-              <p className="text-sm text-orange-600/80 mt-1">Cards mastered this week</p>
+              <p className="text-sm text-orange-600/80 mt-1">{t("parents.mastered_week")}</p>
             </CardContent>
           </Card>
 
@@ -34,7 +37,7 @@ export default function Parents() {
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-lg text-blue-700">
                 <Target className="w-5 h-5" />
-                Focus Areas
+                {t("parents.focus_areas")}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -45,7 +48,7 @@ export default function Parents() {
                   </span>
                 ))}
               </div>
-              <p className="text-sm text-blue-600/80 mt-3">Recommended for practice</p>
+              <p className="text-sm text-blue-600/80 mt-3">{t("parents.recommended")}</p>
             </CardContent>
           </Card>
 
@@ -53,14 +56,14 @@ export default function Parents() {
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-lg text-green-700">
                 <Brain className="w-5 h-5" />
-                Daily Streak
+                {t("parents.daily_streak")}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-4xl font-fredoka font-bold text-green-900">
-                3 <span className="text-lg font-normal text-green-700">days</span>
+                3 <span className="text-lg font-normal text-green-700">{t("parents.days")}</span>
               </div>
-              <p className="text-sm text-green-600/80 mt-1">Keep it up!</p>
+              <p className="text-sm text-green-600/80 mt-1">{t("parents.keep_it_up")}</p>
             </CardContent>
           </Card>
         </div>
@@ -68,8 +71,8 @@ export default function Parents() {
         {/* Activity Chart */}
         <Card className="shadow-sm border-border/60">
           <CardHeader>
-            <CardTitle>Weekly Activity</CardTitle>
-            <CardDescription>Sounds practiced over the last 7 days</CardDescription>
+            <CardTitle>{t("parents.weekly_activity")}</CardTitle>
+            <CardDescription>{t("parents.activity_desc")}</CardDescription>
           </CardHeader>
           <CardContent className="h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -102,12 +105,12 @@ export default function Parents() {
           <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/3 w-64 h-64 bg-white/10 rounded-full blur-3xl" />
           
           <div className="relative z-10">
-            <h3 className="text-2xl font-fredoka font-bold mb-2">Unlock the Full Experience</h3>
+            <h3 className="text-2xl font-fredoka font-bold mb-2">{t("parents.unlock")}</h3>
             <p className="text-indigo-100 mb-6 max-w-md">
-              Get access to the full 30-card Evaluation Deck, Two-Letter Blends, and detailed progress reports for your little learner.
+              {t("parents.upgrade_desc")}
             </p>
             <button className="bg-white text-indigo-600 px-6 py-3 rounded-xl font-bold hover:bg-indigo-50 transition-colors shadow-lg active:scale-95 flex items-center gap-2">
-              Upgrade to Pro <ArrowUpRight className="w-4 h-4" />
+              {t("parents.upgrade_btn")} <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
         </div>

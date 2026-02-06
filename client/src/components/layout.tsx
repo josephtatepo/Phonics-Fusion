@@ -1,14 +1,21 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { Home, GraduationCap, Settings, User } from "lucide-react";
+import { Home, GraduationCap, Settings, User, Languages } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
+  const { t, language, setLanguage } = useLanguage();
+
+  const toggleLanguage = () => {
+    setLanguage(language === "en" ? "fr" : "en");
+  };
 
   const navItems = [
-    { href: "/", icon: Home, label: "Play" },
-    { href: "/evaluation", icon: GraduationCap, label: "Quiz" },
-    { href: "/parents", icon: User, label: "Parents" },
+    { href: "/", icon: Home, label: t("nav.play") },
+    { href: "/evaluation", icon: GraduationCap, label: t("nav.quiz") },
+    { href: "/parents", icon: User, label: t("nav.parents") },
   ];
 
   return (
@@ -23,6 +30,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
             Sonic<span className="text-secondary-foreground">Phonics</span>
           </h1>
         </div>
+        
+        <Button 
+          variant="ghost" 
+          size="sm" 
+          onClick={toggleLanguage}
+          className="rounded-full bg-secondary/20 hover:bg-secondary/40 text-secondary-foreground font-bold px-3 py-1 flex gap-2"
+        >
+          <Languages className="w-4 h-4" />
+          {language === "en" ? "EN" : "FR"}
+        </Button>
       </header>
 
       {/* Main Content Area */}
