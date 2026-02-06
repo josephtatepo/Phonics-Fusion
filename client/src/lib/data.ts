@@ -31,6 +31,12 @@ export const SONIC_CARDS: SonicCardData[] = [
   { id: "r", letter: "R", sound: "rrr", category: "consonant", difficulty: 1, color: "bg-orange-100 text-orange-600" },
   { id: "s", letter: "S", sound: "sss", category: "consonant", difficulty: 1, color: "bg-yellow-100 text-yellow-600" },
   { id: "t", letter: "T", sound: "tuh", category: "consonant", difficulty: 1, color: "bg-green-100 text-green-600" },
+  { id: "q", letter: "Q", sound: "kwuh", category: "consonant", difficulty: 2, color: "bg-teal-100 text-teal-600" },
+  { id: "v", letter: "V", sound: "vvv", category: "consonant", difficulty: 1, color: "bg-indigo-100 text-indigo-600" },
+  { id: "w", letter: "W", sound: "wuh", category: "consonant", difficulty: 1, color: "bg-pink-100 text-pink-600" },
+  { id: "x", letter: "X", sound: "ks", category: "consonant", difficulty: 3, color: "bg-lime-100 text-lime-600" },
+  { id: "y", letter: "Y", sound: "yuh", category: "consonant", difficulty: 1, color: "bg-amber-100 text-amber-600" },
+  { id: "z", letter: "Z", sound: "zzz", category: "consonant", difficulty: 1, color: "bg-cyan-100 text-cyan-600" },
   
   // Tricky / Blends
   { id: "th", letter: "Th", sound: "thh", category: "blend", difficulty: 3, color: "bg-blue-100 text-blue-600" },
