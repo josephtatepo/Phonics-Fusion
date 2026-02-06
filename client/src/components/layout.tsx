@@ -24,22 +24,33 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-border/50 px-6 py-4 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-fredoka font-bold text-xl shadow-inner ring-2 ring-white">
-            SP
+            PF
           </div>
           <h1 className="text-xl font-fredoka font-bold text-primary tracking-tight">
-            Sonic<span className="text-secondary-foreground">Phonics</span>
+            Phonic<span className="text-secondary-foreground">Fusion</span>
           </h1>
         </div>
         
-        <Button 
-          variant="ghost" 
-          size="sm" 
-          onClick={toggleLanguage}
-          className="rounded-full bg-secondary/20 hover:bg-secondary/40 text-secondary-foreground font-bold px-3 py-1 flex gap-2"
-        >
-          <Languages className="w-4 h-4" />
-          {language === "en" ? "EN" : "FR"}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button 
+            variant="outline" 
+            size="sm"
+            className="hidden sm:flex rounded-full border-primary/20 text-primary font-bold hover:bg-primary/5 hover:text-primary gap-2"
+          >
+            <span className="text-xs uppercase tracking-wider">Level Up</span>
+            SonicPhonics 🚀
+          </Button>
+
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            onClick={toggleLanguage}
+            className="rounded-full bg-secondary/20 hover:bg-secondary/40 text-secondary-foreground font-bold px-3 py-1 flex gap-2"
+          >
+            <Languages className="w-4 h-4" />
+            {language === "en" ? "EN" : "FR"}
+          </Button>
+        </div>
       </header>
 
       {/* Main Content Area */}

@@ -1,0 +1,33 @@
+That is a brilliant way to segment your product line. By splitting the brand, you create a clear "level-up" path for parents, moving them from single-sound mastery to full reading fluency.
+
+## 🚀 The Dual-Brand Ecosystem
+
+Using this logic, you can structure your web apps like this:
+
+| Brand | Target Level | Core Functionality |
+| --- | --- | --- |
+| **PhonicFusion.app** | **Level 1: Beginner** | The "Fusion" of individual sounds (a, b, c). Focuses on the **Sound Progression Method** for 3-year-olds. |
+| **SonicPhonics.app** | **Level 2: Advanced** | "Sonic" speed reading. Focuses on blending sounds into phrases and full sentences for **Reading Success**. |
+
+---
+
+## 📝 "About Us" / Brand Narrative
+
+*To be used on the landing pages to convert parents:*
+
+> **The PhonicFusion Method**
+> We believe every child as young as 3 can hear the music in language. Using a simple, structured approach, **PhonicFusion** makes decoding sounds easy for your child. We use a gentle East African AI voice to guide them through the foundational sounds, ensuring they never feel overwhelmed or unsure.
+> **Ready for the next step?**
+> Once your child has mastered the sounds, **SonicPhonics** helps them transition into reading phrases with speed and confidence. Watch them go from guessing words to reading fluently in weeks.
+
+---
+
+## 🛠️ Replit Implementation Strategy
+
+Since you are building these on Replit, you can actually use the **same backend engine** for both:
+
+* **The Engine:** Both apps hit the same ElevenLabs API with that soft East African female voice.
+* **The UI:** **PhonicFusion** uses the "Sonic Cards" with large single letters. **SonicPhonics** uses horizontal "Phrase Strips" that highlight words as the AI reads them.
+* **The Account:** A single "Parent Account" (via Supabase or Firebase) can track a child's progress across both apps, providing a seamless "Sound Progression" journey.
+
+**Would you like me to generate a second JSON file for `SonicPhonics.app` that contains a set of 20 beginner phrases (e.g., "The cat sat," "A big red rug") to get the advanced version started?**
