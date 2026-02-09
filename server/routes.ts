@@ -38,7 +38,8 @@ export async function registerRoutes(
         return res.status(500).json({ message: "ElevenLabs API key not configured" });
       }
 
-      log(`Generating audio for "${sound}" (${cardId}, ${lang}) via ElevenLabs`);
+      const flatText = sound.endsWith(".") ? sound : sound + ".";
+      log(`Generating audio for "${flatText}" (${cardId}, ${lang}) via ElevenLabs`);
 
       const response = await fetch(`${ELEVENLABS_API_URL}/text-to-speech/${voiceId}`, {
         method: "POST",
@@ -48,13 +49,13 @@ export async function registerRoutes(
           "Accept": "audio/mpeg",
         },
         body: JSON.stringify({
-          text: sound,
+          text: flatText,
           model_id: "eleven_multilingual_v2",
           voice_settings: {
-            stability: 0.9,
+            stability: 1.0,
             similarity_boost: 0.85,
-            style: 0.1,
-            use_speaker_boost: true,
+            style: 0.0,
+            use_speaker_boost: false,
           },
         }),
       });
@@ -119,7 +120,8 @@ export async function registerRoutes(
         }
 
         try {
-          log(`Pre-generating: "${sound}" (${cardId}, ${language})`);
+          const flatText = sound.endsWith(".") ? sound : sound + ".";
+          log(`Pre-generating: "${flatText}" (${cardId}, ${language})`);
 
           const response = await fetch(`${ELEVENLABS_API_URL}/text-to-speech/${voiceId}`, {
             method: "POST",
@@ -129,13 +131,13 @@ export async function registerRoutes(
               "Accept": "audio/mpeg",
             },
             body: JSON.stringify({
-              text: sound,
+              text: flatText,
               model_id: "eleven_multilingual_v2",
               voice_settings: {
-                stability: 0.9,
+                stability: 1.0,
                 similarity_boost: 0.85,
-                style: 0.1,
-                use_speaker_boost: true,
+                style: 0.0,
+                use_speaker_boost: false,
               },
             }),
           });
