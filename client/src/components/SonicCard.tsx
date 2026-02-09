@@ -14,6 +14,7 @@ interface SonicCardProps {
   color: string;
   difficulty: number;
   exampleWord?: string;
+  exampleWordFr?: string;
   onPlay?: () => void;
   className?: string;
   size?: "sm" | "md" | "lg" | "xl";
@@ -27,6 +28,7 @@ export function SonicCard({
   color, 
   difficulty, 
   exampleWord,
+  exampleWordFr,
   onPlay, 
   className,
   size = "md" 
@@ -53,15 +55,17 @@ export function SonicCard({
     if (navigator.vibrate) navigator.vibrate(50);
   };
 
+  const activeWord = language === "fr" && exampleWordFr ? exampleWordFr : exampleWord;
+
   const handleFlip = (e: React.MouseEvent) => {
     e.stopPropagation();
     const flippingToBack = !isFlipped;
     setIsFlipped(flippingToBack);
     if (navigator.vibrate) navigator.vibrate(30);
 
-    if (flippingToBack && exampleWord) {
+    if (flippingToBack && activeWord) {
       setTimeout(() => {
-        playSound(exampleWord, `word_${id || letter.toLowerCase()}`);
+        playSound(activeWord, `word_${language}_${id || letter.toLowerCase()}`);
       }, 400);
     }
   };
@@ -204,19 +208,19 @@ export function SonicCard({
           {imageUrl && (
             <img
               src={imageUrl}
-              alt={exampleWord}
+              alt={activeWord}
               className={cn("rounded-2xl object-cover", imageSizes[size])}
               data-testid={`img-word-${id}`}
             />
           )}
 
           {/* Example Word */}
-          {exampleWord && (
+          {activeWord && (
             <span
               className={cn("font-fredoka font-bold capitalize text-foreground/80", wordTextSizes[size])}
               data-testid={`text-word-${id}`}
             >
-              {exampleWord}
+              {activeWord}
             </span>
           )}
         </motion.div>

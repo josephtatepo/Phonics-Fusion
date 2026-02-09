@@ -38,10 +38,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-background font-nunito flex flex-col">
       {/* Mobile-first Header */}
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-border/50 px-6 py-4 flex items-center justify-between shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-fredoka font-bold text-xl shadow-inner ring-2 ring-white">
-            PF
-          </div>
+        <div className="flex items-center gap-2">
+          <img src="/logo.png" alt="PhonicFusion" className="h-10 w-auto" />
           <h1 className="text-xl font-fredoka font-bold text-primary tracking-tight">
             Phonic<span className="text-secondary-foreground">Fusion</span>
           </h1>
