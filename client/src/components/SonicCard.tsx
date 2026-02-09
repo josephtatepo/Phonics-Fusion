@@ -55,8 +55,15 @@ export function SonicCard({
 
   const handleFlip = (e: React.MouseEvent) => {
     e.stopPropagation();
-    setIsFlipped(!isFlipped);
+    const flippingToBack = !isFlipped;
+    setIsFlipped(flippingToBack);
     if (navigator.vibrate) navigator.vibrate(30);
+
+    if (flippingToBack && exampleWord) {
+      setTimeout(() => {
+        playSound(exampleWord, `word_${id || letter.toLowerCase()}`);
+      }, 400);
+    }
   };
 
   const sizeClasses = {
