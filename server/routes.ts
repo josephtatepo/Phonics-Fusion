@@ -51,6 +51,7 @@ export async function registerRoutes(
         body: JSON.stringify({
           text: flatText,
           model_id: "eleven_multilingual_v2",
+          language_code: lang === "fr" ? "fr" : "en",
           voice_settings: {
             stability: 1.0,
             similarity_boost: 0.85,
@@ -133,6 +134,7 @@ export async function registerRoutes(
             body: JSON.stringify({
               text: flatText,
               model_id: "eleven_multilingual_v2",
+              language_code: (language || "en") === "fr" ? "fr" : "en",
               voice_settings: {
                 stability: 1.0,
                 similarity_boost: 0.85,
