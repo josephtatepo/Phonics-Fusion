@@ -68,8 +68,15 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  // Default to English, or check localStorage if implemented later
-  const [language, setLanguage] = useState<Language>("en");
+  const [language, setLanguageState] = useState<Language>(() => {
+    const saved = typeof window !== "undefined" ? localStorage.getItem("phonic_lang") : null;
+    return (saved === "fr" ? "fr" : "en");
+  });
+
+  const setLanguage = (lang: Language) => {
+    setLanguageState(lang);
+    localStorage.setItem("phonic_lang", lang);
+  };
 
   const t = (key: string) => {
     const entry = translations[key];

@@ -1,16 +1,32 @@
+import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { Home, GraduationCap, Settings, User } from "lucide-react";
+import { Home, GraduationCap, User, ChevronDown, Globe } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
+
+const LANGUAGES = [
+  { code: "en" as const, label: "English", flag: "🇬🇧" },
+  { code: "fr" as const, label: "Français", flag: "🇫🇷" },
+];
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
   const { t, language, setLanguage } = useLanguage();
+  const [langOpen, setLangOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const toggleLanguage = () => {
-    setLanguage(language === "en" ? "fr" : "en");
-  };
+  const currentLang = LANGUAGES.find(l => l.code === language) || LANGUAGES[0];
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setLangOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const navItems = [
     { href: "/", icon: Home, label: t("nav.play") },
@@ -38,10 +54,42 @@ export function Layout({ children }: { children: React.ReactNode }) {
             className="hidden sm:flex rounded-full border-primary/20 text-primary font-bold hover:bg-primary/5 hover:text-primary gap-2"
           >
             <span className="text-xs uppercase tracking-wider">Level Up</span>
-            SonicPhonics 🚀
+            SonicPhonics
           </Button>
 
-          {/* Language toggle disabled for now */}
+          <div className="relative" ref={dropdownRef}>
+            <button
+              onClick={() => setLangOpen(!langOpen)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-primary/20 bg-white hover:bg-primary/5 transition-colors text-sm font-bold text-primary"
+              data-testid="button-language-dropdown"
+            >
+              <span>{currentLang.flag}</span>
+              <span className="hidden sm:inline">{currentLang.label}</span>
+              <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", langOpen && "rotate-180")} />
+            </button>
+
+            {langOpen && (
+              <div className="absolute right-0 top-full mt-2 bg-white rounded-xl shadow-xl border border-border/50 overflow-hidden min-w-[140px] z-50">
+                {LANGUAGES.map((lang) => (
+                  <button
+                    key={lang.code}
+                    onClick={() => {
+                      setLanguage(lang.code);
+                      setLangOpen(false);
+                    }}
+                    className={cn(
+                      "flex items-center gap-2 w-full px-4 py-2.5 text-sm font-medium hover:bg-primary/5 transition-colors",
+                      language === lang.code ? "bg-primary/10 text-primary font-bold" : "text-foreground"
+                    )}
+                    data-testid={`button-lang-${lang.code}`}
+                  >
+                    <span>{lang.flag}</span>
+                    <span>{lang.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
