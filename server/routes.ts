@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { log } from "./index";
 
 const ELEVENLABS_API_URL = "https://api.elevenlabs.io/v1";
-const VOICE_EN = "21m00Tcm4TlvDq8ikWAM"; // Rachel — young American female, calm
+const VOICE_EN = "XB0fDUnXU5powFXDhCwa"; // Charlotte — calm, warm American female, flat intonation
 const VOICE_FR = "dYjOkSQBPiH2igolJfeH"; // Mademoiselle French — native French female
 
 function getVoiceId(language: string): string {
@@ -51,9 +51,9 @@ export async function registerRoutes(
           text: sound,
           model_id: "eleven_multilingual_v2",
           voice_settings: {
-            stability: 0.75,
+            stability: 0.9,
             similarity_boost: 0.85,
-            style: 0.4,
+            style: 0.1,
             use_speaker_boost: true,
           },
         }),
@@ -132,9 +132,9 @@ export async function registerRoutes(
               text: sound,
               model_id: "eleven_multilingual_v2",
               voice_settings: {
-                stability: 0.75,
+                stability: 0.9,
                 similarity_boost: 0.85,
-                style: 0.4,
+                style: 0.1,
                 use_speaker_boost: true,
               },
             }),
