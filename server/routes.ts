@@ -4,7 +4,7 @@ import { storage } from "./storage";
 import { log } from "./index";
 
 const ELEVENLABS_API_URL = "https://api.elevenlabs.io/v1";
-const VOICE_EN = "XB0fDUnXU5powFXDhCwa"; // Charlotte — calm, warm American female, flat intonation
+const VOICE_EN = "Xb7hH8MSUJpSbSDYk0k2"; // Alice — British female, clear and calm
 const VOICE_FR = "dYjOkSQBPiH2igolJfeH"; // Mademoiselle French — native French female
 
 function getVoiceId(language: string): string {
